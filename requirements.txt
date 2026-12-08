@@ -1,0 +1,13 @@
+Flask==3.0.3
+Werkzeug==3.0.3
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+joblib==1.4.2
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+
+# Optional - only needed if you train/run the real CNN disease model
+# (see ml/train_disease_model.py). The app works fully without it,
+# using the demo color-analysis heuristic instead.
+# tensorflow==2.16.1

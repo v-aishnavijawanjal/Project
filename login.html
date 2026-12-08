@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Login - कृषि मित्र{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="card auth-card">
+    <div class="card-head">
+      <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11 V7 A4 4 0 0 1 16 7 V11"/></svg></span>
+      <div>
+        <h3>Farmer login</h3>
+        <p class="muted">Login is optional - you can also use the app as a guest.</p>
+      </div>
+    </div>
+    <form method="POST" class="form-grid form-grid-1">
+      <div class="form-field">
+        <label>Phone number</label>
+        <input type="text" name="phone" placeholder="e.g. 9876543210" required>
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" name="password" required>
+      </div>
+      <button type="submit" class="btn-primary full">Login</button>
+    </form>
+    <p class="muted small" style="margin-top:14px; text-align:center;">
+      New farmer? <a href="/register" class="link-accent">Create an account</a>
+    </p>
+    <p class="muted small" style="text-align:center;">
+      Just want to try the app? <a href="/" class="link-accent">Continue as guest</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

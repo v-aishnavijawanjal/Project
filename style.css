@@ -1,0 +1,371 @@
+/* ============================================================
+   कृषि मित्र (Krishi Mitra) — design system
+   Grounded in the subject: soil, monsoon-fed leaf green, harvest
+   wheat gold, and a farm ledger/field-report layout language —
+   deliberately not the cream+terracotta SaaS-card default.
+   ============================================================ */
+
+:root {
+  /* Core palette — soil, leaf, wheat, sky-after-rain */
+  --soil-950: #1C1710;      /* near-black, warm — primary text */
+  --soil-700: #5B4530;      /* soil brown — secondary text, borders */
+  --leaf-900: #1B3B26;      /* deep leaf green — brand, nav, headings */
+  --leaf-700: #2E5C3B;      /* mid leaf green — links, secondary accents */
+  --leaf-100: #E4EDE1;      /* pale leaf tint — section backgrounds */
+  --wheat-500: #D9A441;     /* harvest gold — the ONE bold accent, used sparingly */
+  --wheat-100: #F6E8C6;     /* pale wheat tint */
+  --paper: #F4F1E6;         /* warm parchment page background */
+  --paper-card: #FBF9F2;    /* slightly lighter card surface */
+  --clay-600: #A2472F;      /* rust/clay — used only for disease/alert states */
+  --clay-100: #F5E1DA;      /* pale clay tint for alert backgrounds */
+  --line: #DED5BD;          /* hairline border on warm paper */
+  --radius-lg: 18px;
+  --radius-sm: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--soil-950);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", "Georgia", serif;
+  font-weight: 600;
+  color: var(--leaf-900);
+  margin: 0;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Header ---------- */
+.topbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  font-weight: 700;
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  color: var(--leaf-900);
+}
+.logo-icon { color: var(--wheat-500); width: 24px; height: 24px; flex-shrink: 0; }
+.logo-hindi { font-family: "Noto Sans Devanagari", "Fraunces", serif; font-weight: 700; }
+.navlinks {
+  display: flex;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--soil-950);
+  flex-wrap: wrap;
+}
+.navlinks a { padding: 8px 14px; border-radius: 20px; transition: 0.15s; font-size: 14.5px; }
+.navlinks a.active { background: var(--leaf-900); color: var(--paper); }
+.navlinks a:not(.active):hover { background: var(--leaf-100); }
+.auth-area { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.hello-farmer { font-size: 13.5px; font-weight: 600; color: var(--leaf-900); }
+.btn-outline {
+  color: var(--leaf-900);
+  padding: 7px 4px;
+  font-weight: 600;
+  font-size: 13.5px;
+  border-bottom: 1.5px solid var(--leaf-900);
+}
+.btn-outline:hover { color: var(--wheat-500); border-color: var(--wheat-500); }
+.btn-primary.small-btn { padding: 8px 18px; margin: 0; font-size: 13.5px; }
+
+/* ---------- Flash messages ---------- */
+.flash-wrap { max-width: 1240px; margin: 14px auto 0; padding: 0 28px; }
+.flash-msg {
+  background: var(--wheat-100);
+  border: 1px solid var(--wheat-500);
+  color: var(--soil-700);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  margin-bottom: 8px;
+}
+
+/* ---------- Hero (custom illustration, no stock photo) ---------- */
+.hero {
+  background: var(--leaf-900);
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+}
+.hero-small { min-height: 200px; }
+.hero-field-art {
+  position: absolute;
+  right: -20px; bottom: -10px;
+  width: 420px; height: 240px;
+  opacity: 0.5;
+  color: var(--wheat-500);
+  pointer-events: none;
+}
+.hero-inner-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 52px 28px 44px;
+  position: relative;
+  z-index: 2;
+}
+.hero-inner h1 {
+  font-size: 46px;
+  line-height: 1.08;
+  margin: 0 0 16px;
+  color: var(--paper);
+  font-weight: 600;
+  max-width: 620px;
+}
+.hero-sub {
+  max-width: 480px;
+  color: var(--leaf-100);
+  margin: 0 0 26px;
+  font-size: 15.5px;
+}
+.hero-stats { display: flex; gap: 26px; flex-wrap: wrap; }
+.stat {
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--wheat-100);
+}
+.stat-icon { width: 18px; height: 18px; color: var(--wheat-500); flex-shrink: 0; }
+
+/* ---------- Panels ---------- */
+.panels {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 28px 46px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.panels-two { grid-template-columns: 1fr 1fr; }
+
+.card {
+  background: var(--paper-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.card-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+.card-icon {
+  background: var(--leaf-900);
+  color: var(--wheat-100);
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card-icon svg { width: 18px; height: 18px; }
+.card h3 { margin: 2px 0 2px; font-size: 18px; }
+.muted { color: var(--soil-700); font-size: 13.5px; margin: 0; }
+.muted.small { font-size: 12px; }
+.small { font-size: 12px; }
+.bold { font-weight: 700; font-size: 15px; font-family: "Fraunces", serif; }
+
+/* Upload card — "specimen" styling: dashed wheat border, distinct from result/info cards */
+.crop-select-row { margin-bottom: 12px; }
+.crop-select-row label { display:block; font-size: 12.5px; color: var(--soil-700); margin-bottom: 4px; }
+.crop-select-row select, .form-field select, .form-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  background: #fff;
+  color: var(--soil-950);
+}
+.crop-select-row select:focus, .form-field select:focus, .form-field input:focus {
+  outline: 2px solid var(--leaf-700);
+  outline-offset: 1px;
+}
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px dashed var(--wheat-500);
+  border-radius: var(--radius-sm);
+  padding: 28px 14px;
+  background: var(--wheat-100);
+  cursor: pointer;
+  min-height: 220px;
+}
+.dropzone:hover { background: #f0dfad; }
+.cloud-icon { width: 34px; height: 34px; margin-bottom: 10px; color: var(--soil-700); }
+#previewImg { max-width: 100%; max-height: 220px; border-radius: var(--radius-sm); }
+
+.btn-primary {
+  background: var(--wheat-500);
+  color: var(--soil-950);
+  border: none;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+.btn-primary:hover { background: #c69433; }
+.btn-primary.full { width: 100%; justify-content: center; margin-top: 14px; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.error-text { color: var(--clay-600); font-size: 13px; margin-top: 8px; min-height: 18px; }
+
+/* Result card — "field report" ticket styling: left accent bar, distinct from upload card */
+.result-empty { color: var(--soil-700); font-size: 14px; padding: 34px 6px; text-align: center; }
+.result-img { width: 100%; border-radius: var(--radius-sm); margin-bottom: 14px; max-height: 220px; object-fit: cover; }
+.result-badge {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--clay-100);
+  border-left: 4px solid var(--clay-600);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.result-badge svg { width: 22px; height: 22px; color: var(--clay-600); flex-shrink: 0; }
+.result-badge.healthy { background: var(--leaf-100); border-left-color: var(--leaf-700); }
+.result-badge.healthy svg { color: var(--leaf-700); }
+.result-disease-name { font-weight: 600; font-size: 15px; color: var(--soil-950); font-family: "Fraunces", serif; }
+.result-disease-sub { font-weight: 700; font-size: 18px; color: var(--clay-600); font-family: "Fraunces", serif; }
+.result-badge.healthy .result-disease-sub { color: var(--leaf-700); }
+.result-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.result-row svg { width: 18px; height: 18px; color: var(--soil-700); flex-shrink: 0; }
+.result-row:last-child { border-bottom: none; }
+.pill {
+  display: inline-block;
+  background: var(--clay-100);
+  color: var(--clay-600);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.pill.healthy { background: var(--leaf-100); color: var(--leaf-700); }
+
+/* Info card — "field notes" styling with a folder-tab feel */
+.info-box { background: var(--leaf-100); border-radius: var(--radius-sm); padding: 15px; margin-bottom: 12px; }
+.info-title {
+  font-weight: 700; color: var(--leaf-900); margin-bottom: 7px; font-size: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.info-title svg { width: 16px; height: 16px; }
+.info-box p { margin: 0; font-size: 13.5px; color: var(--soil-950); line-height: 1.55; }
+.info-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--soil-950); line-height: 1.75; }
+.mode-note { font-size: 11.5px; color: var(--soil-700); font-style: italic; margin-top: 10px; }
+
+/* Crops strip */
+.crops-strip { background: var(--leaf-100); padding: 22px 0; }
+.crops-inner {
+  max-width: 1240px; margin: 0 auto; padding: 0 28px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.crops-title {
+  font-family: "Fraunces", serif; font-weight: 600; margin-right: 8px; color: var(--leaf-900);
+  display: flex; align-items: center; gap: 8px;
+}
+.crops-title svg { width: 18px; height: 18px; }
+.crop-chip {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Yield page specific */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field label { display: block; font-size: 12.5px; color: var(--soil-700); margin-bottom: 4px; }
+.yield-hero-number {
+  background: var(--leaf-900);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  padding: 26px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.yield-hero-number #yieldValue { font-family: "Fraunces", serif; font-size: 42px; font-weight: 600; color: var(--wheat-500); }
+
+/* ---------- Auth pages ---------- */
+.auth-wrap { max-width: 460px; margin: 50px auto; padding: 0 20px; }
+.form-grid-1 { grid-template-columns: 1fr; }
+.link-accent { color: var(--leaf-700); font-weight: 600; }
+
+/* ---------- History page ---------- */
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.history-item:last-child { border-bottom: none; }
+.history-icon {
+  width: 38px; height: 38px;
+  background: var(--leaf-100);
+  color: var(--leaf-900);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.history-icon svg { width: 18px; height: 18px; }
+.history-body { flex: 1; }
+.history-summary { font-weight: 600; font-size: 14px; font-family: "Fraunces", serif; }
+.history-type-pill {
+  background: var(--wheat-100);
+  color: var(--soil-700);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--soil-950); color: var(--wheat-100); padding: 22px 0; }
+.footer-inner {
+  max-width: 1240px; margin: 0 auto; padding: 0 28px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  font-size: 13px;
+}
+.footer-inner strong { font-family: "Fraunces", serif; }
+.footer-tag { opacity: 0.8; }
+
+@media (max-width: 980px) {
+  .panels, .panels-two, .form-grid { grid-template-columns: 1fr; }
+  .navlinks { order: 3; width: 100%; justify-content: center; }
+  .hero-inner h1 { font-size: 34px; }
+  .hero-field-art { display: none; }
+}

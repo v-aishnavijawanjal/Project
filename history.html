@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My History - कृषि मित्र{% endblock %}
+{% block content %}
+<section class="panels" style="grid-template-columns: 1fr; max-width: 900px;">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="7" x2="12" y2="12"/><line x1="12" y1="12" x2="16" y2="14"/></svg></span>
+      <div>
+        <h3>Previous checks</h3>
+        <p class="muted">Your saved disease detections and yield predictions, newest first.</p>
+      </div>
+    </div>
+
+    {% if entries %}
+      {% for e in entries %}
+      <div class="history-item">
+        <div class="history-icon">
+          {% if e.type == 'disease' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 C4 10 12 4 20 4 C20 14 12 20 4 20 Z"/><line x1="6" y1="18" x2="16" y2="8"/></svg>
+          {% else %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L20 7 V17 L12 21 L4 17 V7 Z"/><line x1="12" y1="12" x2="12" y2="21"/><line x1="4" y1="7" x2="12" y2="12"/><line x1="20" y1="7" x2="12" y2="12"/></svg>
+          {% endif %}
+        </div>
+        <div class="history-body">
+          <div class="history-summary">{{ e.summary }}</div>
+          <div class="history-date muted small">{{ e.created_at[:16].replace('T', ' ') }} UTC</div>
+        </div>
+        <div class="history-type-pill">{{ 'Disease check' if e.type == 'disease' else 'Yield prediction' }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted" style="text-align:center; padding: 30px 0;">
+        No history yet. Try a disease check or a yield prediction while logged in and it will show up here.
+      </p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

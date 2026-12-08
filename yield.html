@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}कृषि मित्र - Crop Yield Prediction{% endblock %}
+{% block content %}
+
+<section class="hero hero-small">
+  <div class="hero-inner-wrap">
+    <div class="hero-inner">
+      <h1>Crop yield prediction</h1>
+      <p class="hero-sub">Estimate expected yield from a model trained on real harvest records — crop, season, state, rainfall, fertilizer and pesticide use.</p>
+      <div class="hero-stats">
+        <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg> Random Forest model</div>
+        <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 H10 L12 9 H20 V18 H4 Z"/></svg> 19,600+ historical records</div>
+        <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 C4 10 12 4 20 4 C20 14 12 20 4 20 Z"/><line x1="6" y1="18" x2="16" y2="8"/></svg> 50+ crop types</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panels panels-two">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
+      <div>
+        <h3>Farm &amp; crop details</h3>
+        <p class="muted">Fill these in to estimate expected yield</p>
+      </div>
+    </div>
+
+    <form id="yieldForm" class="form-grid">
+      <div class="form-field">
+        <label>Crop</label>
+        <select name="crop" required>
+          {% for c in crops %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Season</label>
+        <select name="season" required>
+          {% for s in seasons %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>State</label>
+        <select name="state" required>
+          {% for st in states %}<option value="{{ st }}">{{ st }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Area (hectares)</label>
+        <input type="number" step="any" name="area" min="0.1" value="1000" required>
+      </div>
+      <div class="form-field">
+        <label>Annual rainfall (mm)</label>
+        <input type="number" step="any" name="rainfall" min="0" value="1200" required>
+      </div>
+      <div class="form-field">
+        <label>Fertilizer used (kg total)</label>
+        <input type="number" step="any" name="fertilizer" min="0" value="50000" required>
+      </div>
+      <div class="form-field">
+        <label>Pesticide used (kg total)</label>
+        <input type="number" step="any" name="pesticide" min="0" value="500" required>
+      </div>
+      <button type="submit" class="btn-primary full">Predict yield</button>
+    </form>
+    <p id="yieldError" class="error-text"></p>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg></span>
+      <div><h3>Result</h3></div>
+    </div>
+
+    <div id="yieldResultEmpty" class="result-empty">
+      <p class="muted">Fill the form and click "Predict yield" to see the estimate here.</p>
+    </div>
+
+    <div id="yieldResultContent" style="display:none;">
+      <div class="yield-hero-number">
+        <div id="yieldValue">-</div>
+        <div class="muted" style="color: var(--leaf-100);">tonnes / hectare</div>
+      </div>
+      <div class="result-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L20 7 V17 L12 21 L4 17 V7 Z"/><line x1="12" y1="12" x2="12" y2="21"/><line x1="4" y1="7" x2="12" y2="12"/><line x1="20" y1="7" x2="12" y2="12"/></svg><div><div class="muted small">Estimated total production</div><div class="bold" id="totalProduction">-</div></div></div>
+      <div class="result-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 C4 10 12 4 20 4 C20 14 12 20 4 20 Z"/><line x1="6" y1="18" x2="16" y2="8"/></svg><div><div class="muted small">Crop</div><div class="bold" id="yCrop">-</div></div></div>
+      <div class="result-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 C12 21 5 14 5 9 A7 7 0 0 1 19 9 C19 14 12 21 12 21 Z"/><circle cx="12" cy="9" r="2.3"/></svg><div><div class="muted small">State / season</div><div class="bold" id="yLocation">-</div></div></div>
+      <div class="info-box" style="margin-top:16px;">
+        <div class="info-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg> About this prediction</div>
+        <p class="muted small">Generated by a Random Forest Regression model trained on real historical crop production data (1997-2020) across Indian states, using Crop, Season, State, Area, Rainfall, Fertilizer and Pesticide as features.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/yield.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Sign Up - कृषि मित्र{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="card auth-card">
+    <div class="card-head">
+      <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20 C4 15 8 13 12 13 C16 13 20 15 20 20"/></svg></span>
+      <div>
+        <h3>Create farmer account</h3>
+        <p class="muted">Save your disease checks &amp; yield predictions for later. Totally optional.</p>
+      </div>
+    </div>
+    <form method="POST" class="form-grid form-grid-1">
+      <div class="form-field">
+        <label>Full name</label>
+        <input type="text" name="name" placeholder="e.g. Ramesh Kumar" required>
+      </div>
+      <div class="form-field">
+        <label>Phone number</label>
+        <input type="text" name="phone" placeholder="e.g. 9876543210" required>
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" name="password" required>
+      </div>
+      <div class="form-field">
+        <label>Confirm password</label>
+        <input type="password" name="confirm" required>
+      </div>
+      <button type="submit" class="btn-primary full">Create account</button>
+    </form>
+    <p class="muted small" style="margin-top:14px; text-align:center;">
+      Already have an account? <a href="/login" class="link-accent">Login</a>
+    </p>
+    <p class="muted small" style="text-align:center;">
+      Just want to try the app? <a href="/" class="link-accent">Continue as guest</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

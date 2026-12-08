@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}कृषि मित्र - Crop Disease Detection{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <svg class="hero-field-art" viewBox="0 0 420 240" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <g opacity="0.9">
+      <line x1="40" y1="230" x2="40" y2="90"/><ellipse cx="30" cy="110" rx="7" ry="14" transform="rotate(-25 30 110)"/><ellipse cx="50" cy="100" rx="7" ry="14" transform="rotate(25 50 100)"/><ellipse cx="40" cy="85" rx="6" ry="13"/>
+      <line x1="100" y1="230" x2="100" y2="60"/><ellipse cx="90" cy="85" rx="7" ry="15" transform="rotate(-25 90 85)"/><ellipse cx="110" cy="75" rx="7" ry="15" transform="rotate(25 110 75)"/><ellipse cx="100" cy="58" rx="6" ry="14"/>
+      <line x1="170" y1="230" x2="170" y2="100"/><ellipse cx="160" cy="120" rx="7" ry="14" transform="rotate(-25 160 120)"/><ellipse cx="180" cy="110" rx="7" ry="14" transform="rotate(25 180 110)"/><ellipse cx="170" cy="95" rx="6" ry="13"/>
+      <line x1="250" y1="230" x2="250" y2="70"/><ellipse cx="240" cy="95" rx="7" ry="15" transform="rotate(-25 240 95)"/><ellipse cx="260" cy="85" rx="7" ry="15" transform="rotate(25 260 85)"/><ellipse cx="250" cy="68" rx="6" ry="14"/>
+      <line x1="330" y1="230" x2="330" y2="95"/><ellipse cx="320" cy="115" rx="7" ry="14" transform="rotate(-25 320 115)"/><ellipse cx="340" cy="105" rx="7" ry="14" transform="rotate(25 340 105)"/><ellipse cx="330" cy="90" rx="6" ry="13"/>
+      <line x1="395" y1="230" x2="395" y2="80"/><ellipse cx="385" cy="105" rx="7" ry="15" transform="rotate(-25 385 105)"/><ellipse cx="405" cy="95" rx="7" ry="15" transform="rotate(25 405 95)"/><ellipse cx="395" cy="78" rx="6" ry="14"/>
+    </g>
+  </svg>
+  <div class="hero-inner-wrap">
+    <div class="hero-inner">
+      <h1>Crop disease detection</h1>
+      <p class="hero-sub">Upload a leaf photo, get an instant read on what's affecting it and how to treat it — built for the field, not the lab.</p>
+      <div class="hero-stats">
+        <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/></svg> Instant detection</div>
+        <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 C4 10 12 4 20 4 C20 14 12 20 4 20 Z"/><line x1="6" y1="18" x2="16" y2="8"/></svg> 38 disease classes</div>
+        <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L20 6 V11 C20 16 16.5 19.5 12 21 C7.5 19.5 4 16 4 11 V6 Z"/><polyline points="8,12 11,15 16,9"/></svg> Prevention guidance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panels" id="detect">
+  <!-- Upload panel -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="16" height="6" rx="2"/><line x1="12" y1="3" x2="12" y2="13"/><polyline points="8,7 12,3 16,7"/></svg></span>
+      <div>
+        <h3>Upload a leaf</h3>
+        <p class="muted">A clear, well-lit photo works best</p>
+      </div>
+    </div>
+
+    <div class="crop-select-row">
+      <label for="cropSelect">Crop type (optional, improves accuracy)</label>
+      <select id="cropSelect">
+        <option value="">Auto-detect</option>
+        {% for c in crops %}
+        <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept=".jpg,.jpeg,.png" hidden>
+      <div id="dropzoneEmpty">
+        <svg class="cloud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="16" height="6" rx="2"/><line x1="12" y1="3" x2="12" y2="13"/><polyline points="8,7 12,3 16,7"/></svg>
+        <p><strong>Drag &amp; drop an image here</strong></p>
+        <p class="muted">or</p>
+        <span class="btn-primary">Choose image</span>
+        <p class="muted small">JPG, JPEG or PNG · max 5 MB</p>
+      </div>
+      <img id="previewImg" style="display:none;">
+    </label>
+    <button id="analyzeBtn" class="btn-primary full" disabled>Analyze leaf</button>
+    <p id="uploadError" class="error-text"></p>
+  </div>
+
+  <!-- Prediction result panel -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg></span>
+      <div><h3>Result</h3></div>
+    </div>
+
+    <div id="resultEmpty" class="result-empty">
+      <p class="muted">Upload a leaf image to see the reading here.</p>
+    </div>
+
+    <div id="resultContent" style="display:none;">
+      <img id="resultImg" class="result-img">
+      <div class="result-badge" id="statusBadge">
+        <svg id="statusIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/></svg>
+        <div>
+          <div class="muted small" id="badgeLabel">Disease detected</div>
+          <div class="result-disease-name" id="cropName">-</div>
+          <div class="result-disease-sub" id="diseaseName">-</div>
+        </div>
+      </div>
+      <div class="result-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="7" x2="12" y2="12"/><line x1="12" y1="12" x2="16" y2="14"/></svg><div><div class="muted small">Confidence</div><div class="bold" id="confidenceVal">-</div></div></div>
+      <div class="result-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 C4 10 12 4 20 4 C20 14 12 20 4 20 Z"/><line x1="6" y1="18" x2="16" y2="8"/></svg><div><div class="muted small">Plant</div><div class="bold" id="plantVal">-</div></div></div>
+      <div class="result-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L20 6 V11 C20 16 16.5 19.5 12 21 C7.5 19.5 4 16 4 11 V6 Z"/><polyline points="8,12 11,15 16,9"/></svg><div><div class="muted small">Status</div><div id="statusPill" class="pill">-</div></div></div>
+    </div>
+  </div>
+
+  <!-- Disease info panel -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 H10 L12 9 H20 V18 H4 Z"/></svg></span>
+      <div><h3>Field notes</h3></div>
+    </div>
+
+    <div id="infoEmpty" class="result-empty">
+      <p class="muted">Details will appear here after analysis.</p>
+    </div>
+
+    <div id="infoContent" style="display:none;">
+      <div class="info-box">
+        <div class="info-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 C4 10 12 4 20 4 C20 14 12 20 4 20 Z"/><line x1="6" y1="18" x2="16" y2="8"/></svg> About</div>
+        <p id="aboutText"></p>
+      </div>
+      <div class="info-box">
+        <div class="info-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L20 6 V11 C20 16 16.5 19.5 12 21 C7.5 19.5 4 16 4 11 V6 Z"/><polyline points="8,12 11,15 16,9"/></svg> Prevention &amp; treatment</div>
+        <ul id="preventionList"></ul>
+      </div>
+      <p class="mode-note" id="modeNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="crops-strip" id="crops">
+  <div class="crops-inner">
+    <div class="crops-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 C4 10 12 4 20 4 C20 14 12 20 4 20 Z"/><line x1="6" y1="18" x2="16" y2="8"/></svg> Supported crops (38 classes)</div>
+    <div class="crop-chip">Apple</div>
+    <div class="crop-chip">Blueberry</div>
+    <div class="crop-chip">Cherry</div>
+    <div class="crop-chip">Corn</div>
+    <div class="crop-chip">Grape</div>
+    <div class="crop-chip">Orange</div>
+    <div class="crop-chip">Peach</div>
+    <div class="crop-chip">Pepper</div>
+    <div class="crop-chip">Potato</div>
+    <div class="crop-chip">Strawberry</div>
+    <div class="crop-chip">Tomato</div>
+    <div class="crop-chip">And more</div>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/disease.js') }}"></script>
+{% endblock %}
